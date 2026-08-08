@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маєток у Брюховичах — приватна пропозиція</title>
+<meta name="description" content="Рідкісний маєток 400 м² у Брюховичах (Поле Чудес), Львів. $1,5M. Австрійська цегла, карпатський кедр, власна свердловина.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211c16;
+    --brick:#a6472e;
+    --brick-deep:#7d3220;
+    --oak:#8a6239;
+    --moss:#3c4a34;
+    --moss-deep:#28331f;
+    --parchment:#ece2cd;
+    --parchment-light:#f5efe1;
+    --iron:#15130f;
+    --line: rgba(21,19,15,0.16);
+    --line-light: rgba(245,239,225,0.28);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment-light);
+    color:var(--ink);
+    font-family:'Archivo', sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    font-size:12px;
+    font-weight:700;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* ===== Topbar ===== */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    mix-blend-mode:normal;
+    pointer-events:none;
+  }
+  .topbar > *{pointer-events:auto;}
+  .mark{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:20px;
+    color:#fff;
+    text-shadow:0 1px 8px rgba(0,0,0,0.4);
+    letter-spacing:0.01em;
+  }
+  .langtoggle{
+    display:flex; gap:2px;
+    background:rgba(21,19,15,0.35);
+    backdrop-filter: blur(6px);
+    border:1px solid rgba(255,255,255,0.35);
+    border-radius:100px;
+    padding:4px;
+  }
+  .langtoggle button{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    font-weight:700;
+    color:rgba(255,255,255,0.75);
+    background:transparent;
+    border:none;
+    padding:6px 14px;
+    border-radius:100px;
+    cursor:pointer;
+    transition:all .25s ease;
+  }
+  .langtoggle button.active{
+    background:var(--parchment-light);
+    color:var(--iron);
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-end;
+    background:#111;
+    overflow:hidden;
+  }
+  .hero-img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:50% 40%;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(17,15,10,0.15) 0%, rgba(17,15,10,0.05) 30%, rgba(17,15,10,0.55) 72%, rgba(17,15,10,0.88) 100%);
+  }
+  .hero-content{
+    position:relative; z-index:2;
+    color:#fdf9ee;
+    width:100%;
+    padding:0 32px 72px;
+  }
+  .hero-eyebrow{
+    color:#e7c9a9;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--brick);}
+  .hero h1{
+    font-size:clamp(36px, 6vw, 74px);
+    max-width:16ch;
+    color:#fdf9ee;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:#e7c9a9;
+  }
+  .hero-sub{
+    max-width:46ch;
+    font-size:18px;
+    color:rgba(253,249,238,0.82);
+    margin-bottom:36px;
+    font-weight:400;
+  }
+  .hero-bottom{
+    display:flex; flex-wrap:wrap; align-items:center; gap:28px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Mono', monospace;
+    font-size:13px; letter-spacing:0.04em; font-weight:700;
+    text-transform:uppercase;
+    padding:16px 26px;
+    background:var(--brick);
+    color:#fdf9ee;
+    border:1px solid var(--brick);
+    border-radius:2px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:all .25s ease;
+  }
+  .btn:hover{background:var(--brick-deep); border-color:var(--brick-deep);}
+  .btn.ghost{
+    background:transparent;
+    border:1px solid rgba(253,249,238,0.5);
+    color:#fdf9ee;
+  }
+  .btn.ghost:hover{border-color:#fdf9ee; background:rgba(253,249,238,0.08);}
+  .price-tag{
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    color:rgba(253,249,238,0.65);
+    letter-spacing:0.02em;
+  }
+  .price-tag b{color:#fdf9ee; font-size:15px;}
+
+  /* ===== iron divider (signature) ===== */
+  .iron-divider{
+    width:100%;
+    height:34px;
+    display:block;
+  }
+  .iron-divider.parchment{background:var(--parchment-light);}
+  .iron-divider.moss{background:var(--moss-deep);}
+  .iron-divider svg{width:100%; height:100%; display:block;}
+
+  /* ===== Spec section ===== */
+  .specs{
+    padding:120px 0 100px;
+    background:var(--parchment-light);
+    border-bottom:1px solid var(--line);
+  }
+  .specs-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:40px; margin-bottom:64px; flex-wrap:wrap;
+  }
+  .specs-head .eyebrow{color:var(--brick); margin-bottom:14px;}
+  .specs-head h2{font-size:clamp(30px,4vw,44px); max-width:14ch;}
+  .specs-head p{max-width:38ch; color:#4b4438; font-size:15px;}
+
+  .spec-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+  }
+  .spec-cell{
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:36px 40px;
+  }
+  .spec-cell .code{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--oak);
+    margin-bottom:14px;
+    display:block;
+  }
+  .spec-cell h3{
+    font-size:22px;
+    font-weight:500;
+    margin-bottom:10px;
+    color:var(--iron);
+  }
+  .spec-cell p{
+    font-size:15px;
+    color:#4b4438;
+    max-width:44ch;
+  }
+
+  /* ===== Gallery (оновлений світлий фон та закруглені кути) ===== */
+  .gallery{
+    padding:110px 0;
+    background:var(--parchment);
+    border-bottom:1px solid var(--line);
+  }
+  .gallery-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:56px; flex-wrap:wrap; gap:20px;
+  }
+  .gallery-head .eyebrow{color:var(--brick);}
+  .gallery-head h2{color:var(--iron); font-size:clamp(28px,4vw,40px);}
+  .gmasonry{
+    columns:3 260px;
+    column-gap:16px;
+  }
+  .gmasonry figure{
+    break-inside:avoid;
+    margin:0 0 16px;
+    position:relative;
+    overflow:hidden;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(33,28,22,0.08);
+  }
+  .gmasonry img{
+    width:100%;
+    display:block;
+    border-radius:16px;
+    transition:transform .6s ease;
+  }
+  .gmasonry figure:hover img{transform:scale(1.045);}
+  .gmasonry figcaption{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:20px 16px 16px;
+    background:linear-gradient(0deg, rgba(33,28,22,0.8), rgba(33,28,22,0));
+    color:#fdf9ee;
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.03em;
+    opacity:0;
+    transform:translateY(6px);
+    transition:all .35s ease;
+    border-bottom-left-radius:16px;
+    border-bottom-right-radius:16px;
+  }
+  .gmasonry figure:hover figcaption{opacity:1; transform:translateY(0);}
+
+  /* ===== Quote / ritual ===== */
+  .ritual{
+    background:var(--moss-deep);
+    color:#f3ede0;
+    padding:130px 0;
+    text-align:center;
+    position:relative;
+  }
+  .ritual .eyebrow{color:#b7c4a9; display:block; margin-bottom:30px;}
+  .ritual blockquote{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(26px, 4vw, 44px);
+    max-width:20ch;
+    margin:0 auto 26px;
+    line-height:1.25;
+    color:#f8f4e9;
+  }
+  .ritual .note{
+    max-width:48ch; margin:0 auto;
+    color:rgba(243,237,224,0.6);
+    font-size:14.5px;
+  }
+
+  /* ===== For the ambitious ===== */
+  .ambition{
+    background:var(--parchment-light);
+    padding:110px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .ambition-inner{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+  }
+  .ambition-inner img{border-radius:16px;}
+  .ambition .eyebrow{color:var(--brick); margin-bottom:18px;}
+  .ambition h2{font-size:clamp(26px,3.4vw,36px); margin-bottom:22px; max-width:16ch;}
+  .ambition p{color:#4b4438; font-size:16px; margin-bottom:16px; max-width:46ch;}
+  .ambition .signoff{
+    margin-top:28px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--brick-deep);
+  }
+
+  /* ===== Contact ===== */
+  .contact{
+    background:var(--iron);
+    color:#f3ede0;
+    padding:110px 0 90px;
+  }
+  .contact-inner{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:0;
+    border:1px solid rgba(243,237,224,0.18);
+  }
+  .contact-form{
+    padding:56px 52px;
+    border-right:1px solid rgba(243,237,224,0.18);
+  }
+  .contact-form .eyebrow{color:#e7c9a9; margin-bottom:16px;}
+  .contact-form h2{font-size:clamp(26px,3.2vw,34px); color:#fdf9ee; margin-bottom:14px; max-width:14ch;}
+  .contact-form > p{color:rgba(243,237,224,0.62); font-size:14.5px; margin-bottom:34px; max-width:42ch;}
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:rgba(243,237,224,0.55);
+    margin-bottom:8px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid rgba(243,237,224,0.3);
+    color:#fdf9ee;
+    font-family:'Archivo', sans-serif;
+    font-size:16px;
+    padding:10px 2px;
+    outline:none;
+    transition:border-color .25s ease;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--brick);}
+  .field textarea{resize:vertical; min-height:70px;}
+  .contact-form .btn{margin-top:8px; width:100%; justify-content:center;}
+
+  .contact-card{
+    padding:56px 52px;
+    background:linear-gradient(160deg, rgba(166,71,46,0.14), transparent 60%);
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .contact-card .eyebrow{color:#e7c9a9; margin-bottom:22px;}
+  .agent-name{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:30px;
+    color:#fdf9ee;
+    margin-bottom:8px;
+  }
+  .agent-role{
+    font-size:14.5px;
+    color:rgba(243,237,224,0.62);
+    margin-bottom:36px;
+    max-width:32ch;
+  }
+  .contact-links{display:flex; flex-direction:column; gap:14px; margin-bottom:36px;}
+  .contact-links a{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Space Mono', monospace;
+    font-size:15px;
+    color:#fdf9ee;
+    text-decoration:none;
+    padding-bottom:12px;
+    border-bottom:1px solid rgba(243,237,224,0.18);
+    transition:color .25s ease;
+  }
+  .contact-links a:hover{color:#e7c9a9;}
+  .contact-links a svg{flex-shrink:0; opacity:0.75;}
+  .contact-card .tagline{
+    font-size:13px;
+    color:rgba(243,237,224,0.4);
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--iron);
+    padding:30px 0 40px;
+    border-top:1px solid rgba(243,237,224,0.1);
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:14px;
+  }
+  footer, footer a{color:rgba(243,237,224,0.4);}
+  footer{font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.02em;}
+
+  /* ===== lang visibility ===== */
+  [data-lang]{display:none;}
+  body.lang-uk [data-lang="uk"]{display:block;}
+  body.lang-en [data-lang="en"]{display:block;}
+  body.lang-uk span[data-lang="uk"], body.lang-uk em[data-lang="uk"]{display:inline;}
+  body.lang-en span[data-lang="en"], body.lang-en em[data-lang="en"]{display:inline;}
+  .field[data-lang]{display:none;}
+  body.lang-uk .field[data-lang="uk"]{display:block;}
+  body.lang-en .field[data-lang="en"]{display:block;}
+  .btn[data-lang], .hero-sub[data-lang]{display:none;}
+  body.lang-uk .btn[data-lang="uk"], body.lang-uk .hero-sub[data-lang="uk"]{display:inline-flex;}
+  body.lang-en .btn[data-lang="en"], body.lang-en .hero-sub[data-lang="en"]{display:inline-flex;}
+  .hero-sub[data-lang]{display:none !important;}
+  body.lang-uk .hero-sub[data-lang="uk"]{display:block !important;}
+  body.lang-en .hero-sub[data-lang="en"]{display:block !important;}
+
+  @media (max-width:860px){
+    .spec-grid{grid-template-columns:1fr;}
+    .ambition-inner{grid-template-columns:1fr;}
+    .contact-inner{grid-template-columns:1fr;}
+    .contact-form{border-right:none; border-bottom:1px solid rgba(243,237,224,0.18);}
+    .gmasonry{columns:2 200px;}
+    .hero-bottom{gap:18px;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px;}
+    .topbar{padding:16px 20px;}
+    .spec-cell{padding:28px 22px;}
+    .contact-form, .contact-card{padding:40px 26px;}
+    .gmasonry{columns:1 100%;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body class="lang-uk">
+
+  <div class="topbar">
+    <div class="mark">Дім&nbsp;у&nbsp;Брюховичах</div>
+    <div class="langtoggle">
+      <button id="btn-uk" class="active" onclick="setLang('uk')">UA</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <img class="hero-img" src="images/hero.jpg" alt="Маєток у Брюховичах серед соснового лісу">
+    <div class="hero-content wrap">
+      <div class="hero-eyebrow eyebrow">
+        <span class="dot"></span>
+        <span data-lang="uk">Брюховичі · Поле Чудес · Львів</span>
+        <span data-lang="en">Bryukhovychi · Pole Chudes · Lviv</span>
+      </div>
+      <h1>
+        <span data-lang="uk">Дім, у якому хочеться <em>жити</em></span>
+        <span data-lang="en">A house you actually want to <em>live in</em></span>
+      </h1>
+      <p class="hero-sub" data-lang="uk">Рідкісний актив за $1,5M. 15 хвилин від Оперного — і ви в екологічному санаторії, де навіть повітря лікує краще за будь-яку реанімацію.</p>
+      <p class="hero-sub" data-lang="en">A rare estate for $1.5M. Just 15 minutes from the Opera House — into a private green sanctuary where the air alone heals better than any spa.</p>
+      <div class="hero-bottom">
+        <a href="#contact" class="btn" data-lang="uk">Хочу обговорити умови сьогодні</a>
+        <a href="#contact" class="btn" data-lang="en">Let's talk details</a>
+        <div class="price-tag">
+          <span data-lang="uk">400 м² · <b>$1 500 000</b></span>
+          <span data-lang="en">400 m² · <b>$1,500,000</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="iron-divider parchment">
+    <svg viewBox="0 0 1200 34" preserveAspectRatio="none"><path d="M0 17 Q 15 4, 30 17 T 60 17 T 90 17 T 120 17 T 150 17 T 180 17 T 210 17 T 240 17 T 270 17 T 300 17 T 330 17 T 360 17 T 390 17 T 420 17 T 450 17 T 480 17 T 510 17 T 540 17 T 570 17 T 600 17 T 630 17 T 660 17 T 690 17 T 720 17 T 750 17 T 780 17 T 810 17 T 840 17 T 870 17 T 900 17 T 930 17 T 960 17 T 990 17 T 1020 17 T 1050 17 T 1080 17 T 1110 17 T 1140 17 T 1170 17 T 1200 17" fill="none" stroke="var(--iron)" stroke-width="1.3" opacity="0.55"/></svg>
+  </div>
+
+  <!-- ================= SPECS ================= -->
+  <section class="specs">
+    <div class="wrap">
+      <div class="specs-head">
+        <div>
+          <div class="eyebrow" data-lang="uk">Специфікація маєтку</div>
+          <div class="eyebrow" data-lang="en">Estate specification</div>
+          <h2 data-lang="uk">Що тут усередині й навколо</h2>
+          <h2 data-lang="en">The essentials, zero fluff</h2>
+        </div>
+        <p data-lang="uk">Коротко про головне без пафосу — так, як записав би головний архітектор проєкту.</p>
+        <p data-lang="en">The facts, plainly stated — the way the lead architect would log them.</p>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <span class="code" data-lang="uk">ПЛОЩА</span>
+          <span class="code" data-lang="en">SPACE</span>
+          <h3 data-lang="uk">400 м² чистих інженерних емоцій</h3>
+          <h3 data-lang="en">400 m² of smart engineering</h3>
+          <p data-lang="uk">Житлова площа — 260 м². Простір спроєктований під родину, а не під показ.</p>
+          <p data-lang="en">260 m² of living area, designed for a family — not for showing off.</p>
+        </div>
+
+        <div class="spec-cell">
+          <span class="code" data-lang="uk">ПРИРОДА</span>
+          <span class="code" data-lang="en">NATURE</span>
+          <h3 data-lang="uk">Вікові дуби й корабельні сосни</h3>
+          <h3 data-lang="en">Century-old oaks, tall pines</h3>
+          <p data-lang="uk">Блакитні ялини, клени, катальпи. За садом професійно доглядають — навіть німецький фахівець приїздив лікувати дуби.</p>
+          <p data-lang="en">Blue spruces, maples, catalpas. Professionally maintained — a German specialist was once flown in just to treat the oaks.</p>
+        </div>
+
+        <div class="spec-cell">
+          <span class="code" data-lang="uk">СТІНИ · 0,7 М</span>
+          <span class="code" data-lang="en">WALLS · 0.7 M</span>
+          <h3 data-lang="uk">Прохолода влітку, тепло взимку</h3>
+          <h3 data-lang="en">Cool in summer, warm in winter</h3>
+          <p data-lang="uk">Австрійська клеймована цегла + кам'яна вата + наша цегла. У +30°C всередині приємна прохолода без жодних кондиціонерів.</p>
+          <p data-lang="en">Austrian branded brick plus stone-wool insulation. Comfortable inside at +30°C outside — with zero air conditioning.</p>
+        </div>
+
+        <div class="spec-cell">
+          <span class="code" data-lang="uk">ДАХ НА СТОЛІТТЯ</span>
+          <span class="code" data-lang="en">BUILT TO LAST</span>
+          <h3 data-lang="uk">Карпатський кедр і німецька кераміка</h3>
+          <h3 data-lang="en">Carpathian cedar, German ceramic tile</h3>
+          <p data-lang="uk">Три бригади змінили попередні власники, поки чеська команда не склала ідеальну конструкцію даху. Це вже нереально повторити.</p>
+          <p data-lang="en">The previous owners went through three crews before a Czech team got the roof structure exactly right — a build that's near-impossible to repeat today.</p>
+        </div>
+
+        <div class="spec-cell">
+          <span class="code" data-lang="uk">ІНЖЕНЕРІЯ</span>
+          <span class="code" data-lang="en">ENGINEERING</span>
+          <h3 data-lang="uk">Нафарширований як треба</h3>
+          <h3 data-lang="en">Fully equipped, properly</h3>
+          <p data-lang="uk">Електрика Legrand, потужні котли, американська очистка води, власна свердловина 70 м.</p>
+          <p data-lang="en">Legrand electrical systems, high-output boilers, US-grade water filtration, a 70 m private well.</p>
+        </div>
+
+        <div class="spec-cell">
+          <span class="code" data-lang="uk">СТОЛЯРКА</span>
+          <span class="code" data-lang="en">MILLWORK</span>
+          <h3 data-lang="uk">Канадський дуб і ручна робота</h3>
+          <h3 data-lang="en">Canadian oak, hand-finished</h3>
+          <p data-lang="uk">Кована огорожа, канадський дуб у столярці та безліч деталей, які видно лише зблизька.</p>
+          <p data-lang="en">Wrought-iron railings, Canadian oak joinery, and a hundred details you only notice up close.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="gallery">
+    <div class="wrap">
+      <div class="gallery-head">
+        <div>
+          <div class="eyebrow" data-lang="uk">Прогулянка домом</div>
+          <div class="eyebrow" data-lang="en">A walk through the house</div>
+          <h2 data-lang="uk">Дім і сад</h2>
+          <h2 data-lang="en">House and garden</h2>
+        </div>
+      </div>
+      <div class="gmasonry">
+        <figure><img src="images/exterior-close.jpg" alt="Фасад будинку, цегла та кований балкон"><figcaption data-lang="uk" style="display:block">Фасад · цегла та ковка</figcaption><figcaption data-lang="en">Façade · brick and iron</figcaption></figure>
+        <figure><img src="images/living-fireplace.jpg" alt="Вітальня з цегляним каміном"><figcaption data-lang="uk" style="display:block">Вітальня · цегляний камін</figcaption><figcaption data-lang="en">Living room · brick fireplace</figcaption></figure>
+        <figure><img src="images/terrace.jpg" alt="Тераса з кованим дашком"><figcaption data-lang="uk" style="display:block">Тераса · кована галерея</figcaption><figcaption data-lang="en">Terrace · wrought-iron gallery</figcaption></figure>
+        <figure><img src="images/lawn-aerial.jpg" alt="Панорама газону з висоти"><figcaption data-lang="uk" style="display:block">Газон · вигляд згори</figcaption><figcaption data-lang="en">Lawn · aerial view</figcaption></figure>
+        <figure><img src="images/living-sofa.jpg" alt="Вітальня зі склепінчастими вікнами"><figcaption data-lang="uk" style="display:block">Вітальня · склепінчасті вікна</figcaption><figcaption data-lang="en">Living room · arched windows</figcaption></figure>
+        <figure><img src="images/bathroom.jpg" alt="Ванна кімната з мармуровою плиткою"><figcaption data-lang="uk" style="display:block">Санвузол · мармурова плитка</figcaption><figcaption data-lang="en">Bathroom · marble tile</figcaption></figure>
+        <figure><img src="images/garden-path.jpg" alt="Кам'яна доріжка в саду"><figcaption data-lang="uk" style="display:block">Сад · кам'яна доріжка</figcaption><figcaption data-lang="en">Garden · stone path</figcaption></figure>
+        <figure><img src="images/ivy-house.jpg" alt="Будинок серед вікових дерев"><figcaption data-lang="uk" style="display:block">Вікові дерева біля дому</figcaption><figcaption data-lang="en">Century-old trees by the house</figcaption></figure>
+        <figure><img src="images/roof-eave.jpg" alt="Дерев'яна конструкція даху"><figcaption data-lang="uk" style="display:block">Дах · карпатський кедр</figcaption><figcaption data-lang="en">Roof · Carpathian cedar</figcaption></figure>
+        <figure><img src="images/lawn-fence.jpg" alt="Приватна територія з парканом"><figcaption data-lang="uk" style="display:block">Приватна територія</figcaption><figcaption data-lang="en">Private grounds</figcaption></figure>
+        <figure><img src="images/brick-detail.jpg" alt="Деталь цегляної кладки та вікон"><figcaption data-lang="uk" style="display:block">Деталь · цегляна кладка</figcaption><figcaption data-lang="en">Detail · brickwork</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RITUAL / QUOTE ================= -->
+  <section class="ritual">
+    <div class="wrap">
+      <span class="eyebrow" data-lang="uk">Ранковий ритуал для тих, хто обирає найкраще</span>
+      <span class="eyebrow" data-lang="en">A morning ritual for those who choose the best</span>
+      <blockquote data-lang="uk" style="display:block">«Цікаво, яка несподівана удача чекає на мене сьогодні?»</blockquote>
+      <blockquote data-lang="en">"I wonder what unexpected luck awaits me today?"</blockquote>
+      <p class="note" data-lang="uk">Спробуйте ставити собі це запитання щоранку — воно запускає зовсім інші енергетичні потоки. Хто швидко діє — той по-багатому живе.</p>
+      <p class="note" data-lang="en">Try asking yourself this simple question every morning — it shifts the whole day's perspective.</p>
+    </div>
+  </section>
+
+  <!-- ================= AMBITION ================= -->
+  <section class="ambition">
+    <div class="wrap ambition-inner">
+      <div>
+        <img src="images/exterior-close.jpg" alt="Будинок увечері">
+      </div>
+      <div>
+        <div class="eyebrow" data-lang="uk">Якщо мети ще попереду</div>
+        <div class="eyebrow" data-lang="en">If the goal is still ahead</div>
+        <h2 data-lang="uk">А якщо у вас поки немає $1,5M, але є апетит до яскравого життя?</h2>
+        <h2 data-lang="en">Don't have $1.5M yet, but have big ambitions?</h2>
+        <p data-lang="uk">Цей дім створений для тих, хто вже досяг серйозного успіху. Але якщо ви відчуваєте імпульс рости, розвиватися і закривати угоди на мільйони — залиште контакти нижче.</p>
+        <p data-lang="en">This estate was built for those who've already reached serious success. But if you feel the drive to grow, scale, and close million-dollar deals — leave your details below.</p>
+        <p data-lang="uk">Сергій Сонячний, Mr.RA — людина, яка робила угоди до $2M, — знає, як скоротити шлях до ваших цілей.</p>
+        <p data-lang="en">Sergey "Mr.RA" — who has closed deals up to $2M — knows how to fast-track your path there.</p>
+        <div class="signoff" data-lang="uk">Кращий переговорник і тРАблШуттер у Львові.</div>
+        <div class="signoff" data-lang="en">Lviv's top deal-maker and problem-solver.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="iron-divider moss">
+    <svg viewBox="0 0 1200 34" preserveAspectRatio="none"><path d="M0 17 Q 15 4, 30 17 T 60 17 T 90 17 T 120 17 T 150 17 T 180 17 T 210 17 T 240 17 T 270 17 T 300 17 T 330 17 T 360 17 T 390 17 T 420 17 T 450 17 T 480 17 T 510 17 T 540 17 T 570 17 T 600 17 T 630 17 T 660 17 T 690 17 T 720 17 T 750 17 T 780 17 T 810 17 T 840 17 T 870 17 T 900 17 T 930 17 T 960 17 T 990 17 T 1020 17 T 1050 17 T 1080 17 T 1110 17 T 1140 17 T 1170 17 T 1200 17" fill="none" stroke="#f3ede0" stroke-width="1.3" opacity="0.28"/></svg>
+  </div>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div class="contact-form">
+          <div class="eyebrow" data-lang="uk">Зробити перший крок</div>
+          <div class="eyebrow" data-lang="en">Take the first step</div>
+          <h2 data-lang="uk">Залиште контакти — знайдемо рішення</h2>
+          <h2 data-lang="en">Leave your contacts — let's map it out</h2>
+          <p data-lang="uk">Ми зв'яжемось із вами, щоб обговорити перегляд будинку або ваші цілі.</p>
+          <p data-lang="en">We'll reach out to arrange a viewing or talk through your goals.</p>
+
+          <form id="leadForm">
+            <div class="field">
+              <label data-lang="uk" style="display:block">Ім'я</label>
+              <label data-lang="en">Name</label>
+              <input type="text" id="f-name" required>
+            </div>
+            <div class="field">
+              <label data-lang="uk" style="display:block">Телефон або Telegram</label>
+              <label data-lang="en">Phone or Telegram</label>
+              <input type="text" id="f-contact" required>
+            </div>
+            <div class="field">
+              <label data-lang="uk" style="display:block">Коментар (необов'язково)</label>
+              <label data-lang="en">Message (optional)</label>
+              <textarea id="f-msg"></textarea>
+            </div>
+            <button type="submit" class="btn" data-lang="uk" style="display:inline-flex">Зробити перший крок до цілі</button>
+            <button type="submit" class="btn" data-lang="en">Accelerate my goals</button>
+          </form>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="eyebrow" data-lang="uk">Прямий контакт</div>
+            <div class="eyebrow" data-lang="en">Direct line</div>
+            <div class="agent-name">Сергій Сонячний · Mr.RA</div>
+            <div class="agent-role" data-lang="uk" style="display:block">Кращий переговорник і тРАблШуттер зі щасливих угод</div>
+            <div class="agent-role" data-lang="en">Top negotiator and deal-maker</div>
+
+            <div class="contact-links">
+              <a href="tel:+380682325588">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +380 (68) 232-55-88
+              </a>
+              <a href="https://t.me/RAdkevich5" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                Telegram · @RAdkevich5
+              </a>
+            </div>
+          </div>
+          <div class="tagline">#ШвидкоДій</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span data-lang="uk" style="display:block">© Маєток у Брюховичах. Приватна пропозиція, без ріелторів.</span>
+      <span data-lang="en">© Bryukhovychi estate. Private offer, no agencies.</span>
+      <a href="tel:+380682325588">+380 (68) 232-55-88</a>
+    </div>
+  </footer>
+
+<script>
+  function setLang(lang){
+    document.body.classList.remove('lang-uk','lang-en');
+    document.body.classList.add('lang-' + lang);
+    document.getElementById('btn-uk').classList.toggle('active', lang === 'uk');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
+  }
+
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('f-name').value;
+    var contact = document.getElementById('f-contact').value;
+    var msg = document.getElementById('f-msg-val') ? document.getElementById('f-msg-val').value : (document.getElementById('f-msg') ? document.getElementById('f-msg').value : '');
+
+    var text = "🏡 *Нова заявка з сайту (Брюховичі)*\n\n" +
+               "👤 *Ім'я:* " + name + "\n" +
+               "📞 *Контакт:* " + contact + "\n" +
+               "💬 *Повідомлення:* " + (msg ? msg : "не вказано");
+
+    var tgUrl = "https://t.me/RAdkevich5?text=" + encodeURIComponent(text);
+    window.open(tgUrl, '_blank');
+  });
+</script>
+</body>
+</html>
